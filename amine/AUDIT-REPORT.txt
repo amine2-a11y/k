@@ -1,0 +1,41 @@
+1402-main — static audit and limited repairs
+Date: 2026-12-02
+
+Scope
+- Inspected the ZIP contents, HTML resource references, JavaScript syntax,
+  application-cache manifest hashes, and firmware/payload metadata.
+- No PS4 hardware was available. Runtime exploit behavior, kernel offsets,
+  GoldHEN startup, and firmware compatibility are NOT certified by this audit.
+
+Checks that passed
+- All local src/href references in index.html and jb.html resolve to files.
+- All JavaScript files passed `node --check` syntax validation.
+- Every file/hash entry in cache.appcache matches the first 32 hex characters
+  of that file's SHA-256 digest.
+- The 14.02 patchset file exists and is 641 bytes; the 14.00 patchset is also
+  641 bytes.
+
+Corrections made
+- README patchset inventory now includes patchset-1402.bin.
+- README hen.bin MD5 corrected to the actual archive value:
+  e7df7fb94e58a1b4a4a5e7dda4f190e1.
+  This is an identity checksum only, not proof that the payload contains the
+  claimed firmware-specific patch.
+
+Outstanding issues / do not assume fixed
+- README and TECHNICAL.md refer to LICENSE and LICENSE-raw13g, but neither file
+  is present in this ZIP. Obtain the exact upstream license texts before
+  redistribution; this audit does not fabricate them.
+- ps4_offsets.js describes the 14.02 WebKit offsets as inherited from 14.00
+  and unmeasured. A runtime check is not equivalent to independent validation.
+- The included hen.bin checksum differs from the checksum previously stated
+  in README. The actual payload's internal patch state cannot be certified
+  from filename/checksum alone.
+- The 14.02 kernel offsets and patchset were not independently validated
+  against a matching firmware kernel dump or on hardware.
+- Do not treat static syntax, manifest, or file-presence checks as proof that
+  the exploit is safe or stable. Incorrect kernel offsets can crash the PS4.
+
+No exploit primitives, offsets, payload binaries, or kernel patch bytes were
+modified. The offline manifest did not need regeneration because only README
+and this report changed; neither is a cached runtime resource.
