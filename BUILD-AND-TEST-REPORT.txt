@@ -1,0 +1,25 @@
+AMINE PS4 9.00 MODULAR / OFFLINE BUILD REPORT
+
+Changes:
+- Preserved original AMINE PS4 host/index.html, CSS theme, backgrounds, UI and GoldHEN welcome image.
+- Added PSFree Modular + Lapse source tree from the supplied 000-main.zip.
+- Added 9.00 kernel patch and 9.00 ROP/pthread modules as supplied by the source project.
+- Added a firmware dispatch in src/main.js: exact 9.00 uses PSFree Modular; other firmware versions use the original AMINE chain.
+- Added bridge for local GoldHEN BIN path and AMINE completion/failure UI callbacks; main flow now waits for the modular chain completion instead of reporting success when the module merely starts.
+- Rebuilt offline.appcache to list every file in host/ except the manifest itself.
+
+Checks performed:
+- ZIP extraction and repack completed.
+- Offline manifest entries: 64
+- Every manifest path exists.
+- PSFree Modular entrypoint and 9.00 ROP / Lapse files are present.
+- Original theme files were retained byte-for-byte except host/index.html is unchanged.
+- JavaScript syntax check attempted with Node for .js and .mjs files; results listed below.
+
+- Node syntax checks passed: 39/39
+- No Node syntax errors reported.
+
+Important runtime caveat:
+- This environment cannot execute the PS4 WebKit exploit, kernel stage, or GoldHEN payload on a real console.
+- The PSFree Modular chain is highly firmware-specific. Firmware 9.00 must be tested on actual hardware before treating this build as confirmed working.
+- Other firmware versions retain the pre-existing AMINE chain; this build caches their local files but does not add new exploit support beyond the original project.

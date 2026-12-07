@@ -1,33 +1,19 @@
-﻿# PS4 Host 9.00 - 14.02
+# AMINE PS4 — 9.00 Modular / Offline Edition
 
-WebKit and kernel jailbreak host for PlayStation 4 firmware **9.00 through 14.02**.
-After the stages finish it loads **GoldHEN**.
+- Original AMINE PS4 theme and interface retained.
+- Exact firmware 9.00 dispatches to PSFree Modular + Lapse from WebKitty.
+- Other firmware versions retain the original AMINE exploit engine.
+- `host/offline.appcache` enumerates every local host file for offline caching.
+- GoldHEN payload remains `host/src/ps4/payload.bin`.
 
-## Live host
+## Offline setup
+1. Host the complete `host/` folder on a local HTTP server.
+2. Open the host on PS4 and wait for the browser cache to finish.
+3. Reopen the same local host URL offline.
 
+## Validation limits
+Static file, path, manifest, and JavaScript syntax checks are included in the report.
+A real PS4 9.00 runtime test is still required; this archive does not claim the exploit
+or GoldHEN injection has been confirmed on hardware.
 
-
-## Payload
-
-- **GoldHEN** (`host/src/ps4/payload.bin`, 298776 bytes)
-
-## How to use
-
-1. Fully power on the console (not Rest Mode).
-2. Open the PS4 browser to the live URL.
-3. Press **Start** and wait for the stages.
-4. On success GoldHEN loads and the welcome screen shows.
-
-## Credits
-
-- **ufm42** - Wobkot exploit chain
-- **SiSTR0 / GoldHEN team** - GoldHEN
-- **Amine PS4** - host UI
-
-## Disclaimer
-
-For consoles you own. Use at your own risk.
-
-## License
-
-GNU Affero General Public License v3.0. See `LICENSE`.
+See `BUILD-AND-TEST-REPORT.txt`.
