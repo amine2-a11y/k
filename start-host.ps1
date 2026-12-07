@@ -45,7 +45,7 @@ class H(SimpleHTTPRequestHandler):
             return 'application/javascript'
         return SimpleHTTPRequestHandler.guess_type(self, path)
     def end_headers(self):
-        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Cache-Control', 'no-cache')
         SimpleHTTPRequestHandler.end_headers(self)
 print('host http://0.0.0.0:$port/', flush=True)
 ThreadingHTTPServer(('0.0.0.0', $port), H).serve_forever()

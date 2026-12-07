@@ -5,7 +5,7 @@ After the stages finish it loads **GoldHEN**.
 
 ## Live host
 
-https://x-f1reball-x.github.io/ps4-jb/
+
 
 ## Payload
 
@@ -22,7 +22,7 @@ https://x-f1reball-x.github.io/ps4-jb/
 
 - **ufm42** - Wobkot exploit chain
 - **SiSTR0 / GoldHEN team** - GoldHEN
-- **X-F1REBALL-X** - host UI
+- **Amine PS4** - host UI
 
 ## Disclaimer
 
