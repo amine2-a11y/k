@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" manifest="offline.appcache">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title></title>
+<title>Amine PS4</title>
 <style>
 *{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
 html,body{height:100%}
@@ -378,7 +378,8 @@ window.jailbreakSuccess = function () {
   // __fbOnDone not ready yet; finishUI will show welcome
 };
 </script>
-<script>try{document.title='';}catch(e){}</script>
+<script>try{document.title='Amine PS4';}catch(e){}</script>
+
 <div id="ghWelcome" aria-hidden="true" style="display:none"></div>
 <div class="wrap">
   <div class="ver-pill" id="appVer">9.00-14.02</div>
@@ -387,7 +388,7 @@ window.jailbreakSuccess = function () {
     <main class="main">
       <section class="hero card home-panel" id="homeCard">
         <div class="home-deco" aria-hidden="true">
-          <div class="home-title"><span class="wk">DAYS GONE</span><br>PS4 JAILBREAK</div>
+          <div class="home-title"><span class="wk">AMINE</span><br>PS4</div>
           <div class="home-div">
             <i></i>
             <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -402,7 +403,28 @@ window.jailbreakSuccess = function () {
         <div class="startrow">
           <button id="run" type="button">ابدأ الجيلبريك</button>
         </div>
-        <p id="sub">واجهة تهكير PS4 — تعمل محلياً بدون إنترنت</p>
+        <p id="sub">Amine PS4 — واجهة محلية</p><p id="cacheStatus" role="status" style="margin:.35rem 0 0;color:#fff;font-size:.82rem;font-weight:700">الكاش أوفلاين: جاري التحقق…</p>
+<script>
+(function(){
+  var el=document.getElementById('cacheStatus');
+  function show(t){if(el)el.textContent=t;}
+  var app=window.applicationCache;
+  if(!app){show('الكاش أوفلاين: غير مدعوم في هذا المتصفح');return;}
+  function ready(){show('الكاش أوفلاين: جاهز — الملفات محفوظة');}
+  app.addEventListener('checking',function(){show('الكاش أوفلاين: جاري فحص الملفات…');},false);
+  app.addEventListener('downloading',function(){show('الكاش أوفلاين: جاري تحميل الملفات…');},false);
+  app.addEventListener('progress',function(e){
+    if(e.lengthComputable && e.total) show('الكاش أوفلاين: '+Math.round(e.loaded/e.total*100)+'%');
+    else show('الكاش أوفلاين: جاري تحميل الملفات…');
+  },false);
+  app.addEventListener('cached',ready,false);
+  app.addEventListener('updateready',function(){try{app.swapCache();}catch(e){} ready();},false);
+  app.addEventListener('noupdate',ready,false);
+  app.addEventListener('obsolete',function(){show('الكاش أوفلاين: غير متاح — أعد فتح الصفحة بالإنترنت');},false);
+  app.addEventListener('error',function(){show('الكاش أوفلاين: تعذر تحديث الكاش؛ تحقق من الاتصال');},false);
+  try{if(app.status===app.UPDATEREADY||app.status===app.IDLE)ready();}catch(e){}
+})();
+</script>
       </section>
 
       <section class="card home-info" id="homeInfo" aria-label="Console info">
@@ -421,7 +443,7 @@ window.jailbreakSuccess = function () {
   <main id="loader" hidden>
     <section class="hero card center postjb-card home-panel">
       <div class="home-deco" aria-hidden="true">
-        <div class="home-title" id="titleMsg"><span class="wk">DAYS GONE</span><br>PS4 JAILBREAK</div>
+        <div class="home-title" id="titleMsg"><span class="wk">AMINE</span><br>PS4</div>
         <div class="home-div">
           <i></i>
           <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -930,9 +952,9 @@ window.jailbreakSuccess = function () {
     if (fw && fw !== '-') {
       setText('appVer', '9.00-14.02');
       var ht = document.querySelector('.home-title');
-      if (ht) ht.innerHTML = '<span class="wk">PS4</span> ' + fw + ' Jailbreak';
+      if (ht) ht.innerHTML = '<span class="wk">AMINE</span><br>PS4';
       var tm = document.getElementById('titleMsg');
-      if (tm) tm.innerHTML = '<span class="wk">PS4</span> ' + fw + ' Jailbreak';
+      if (tm) tm.innerHTML = '<span class="wk">AMINE</span><br>PS4';
       var ph = document.getElementById('payloadHint');
       if (ph) ph.textContent = 'GoldHEN for FW ' + fw;
     }
