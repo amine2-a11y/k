@@ -1,0 +1,23 @@
+AMINE PS4 - OFFLINE CACHE REPAIR
+
+Changes made:
+- Rebuilt host/offline.appcache to list every local file in host/.
+- Removed the NETWORK: * wildcard so the cache does not declare arbitrary network resources as online fallbacks.
+- Kept exploit JavaScript, firmware offsets, payload.bin, images, and UI files unchanged.
+
+Checks:
+- All JavaScript files passed Node syntax parsing.
+- src/ps4/payload.bin is present in the archive.
+- The host page and its required scripts are local assets.
+
+IMPORTANT MEMORY DIAGNOSIS:
+The blue PS4 message "Mémoire système insuffisante" appears while Userland is active.
+The inspected userland.js contains an intentional high-memory fake-object spray:
+- two 0x400000-byte ArrayBuffers (4 MiB each)
+- a 0x10000-element crafted array and a large spray array
+This is part of the exploit primitive. Reducing these allocations blindly can invalidate the exploit or cause crashes, so these exploit constants were NOT changed. Therefore this archive repairs offline caching, but does not claim to have solved the console's runtime-memory failure. A firmware-specific exploit build or validated memory-tuning is required for that part.
+
+Offline use:
+1. Start the local host on the PC and open its HTTP address on the PS4 once.
+2. Allow the appcache to finish downloading all resources before disconnecting internet access.
+3. Reopen the cached host page while the PS4 and host remain on the same local network if serving over LAN.
