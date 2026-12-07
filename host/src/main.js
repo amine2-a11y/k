@@ -85,6 +85,16 @@ async function main() {
     throw new Error(`PS4 only host. Detected PlayStation ${version.console}`);
   }
 
+  // Firmware 9.00 is routed to the standalone PSFree Modular + Lapse chain.
+  // Other firmware versions retain the original AMINE exploit path unchanged.
+  if (version.major === 9 && version.minor === 0) {
+    try { if (window.__fbStage) window.__fbStage(2, 'تشغيل PSFree Modular لنظام 9.00'); } catch (e) {}
+    await load_script('src/psfree-lapse/amine-bridge.js');
+    // Wait for the modular chain to finish; do not mark success when only its loader has started.
+    await window.__amineModularPromise;
+    return;
+  }
+
   await load_script('src/ps4/impl.js');
   await load_script('src/userland.js');
   try { if (window.__fbStage) window.__fbStage(2, 'بدء مرحلة Userland'); } catch (e) {}
