@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Amine PS4 offline cache v4
+# Amine PS4 professional theme v4 - cache progress fix
 
 CACHE:
 index.html
@@ -13,7 +13,6 @@ src/userland.js
 src/kernel.js
 src/thread.js
 src/worker.js
-src/lapse.js
 src/ps4/payload.bin
 
 NETWORK:
