@@ -27,12 +27,6 @@ async function jailbreak() {
   payloadPath = storage.session.getString('payload_path', null);
   log("Loading: " + payloadPath);
 
-  // barebone exploit preferred? go to exploit file
-  if (user.bareboneJB) {
-    window.location.href = testModeUrl("./exploit.html");
-    return;
-  }
-
   // add one jailbreak attempt to stats
   // prevent double exploit attempt for 6.7x
   if (storage.session.getBoolean('jailbreakNow', null) !== true) {
@@ -232,7 +226,6 @@ async function loadSettings() {
     loadGoldHENVer();
     getReloadAfterJb();
     autoJailbreak();
-    updateBareboneJB();
     loadExploitChain();
   } catch (e) {
     alert("Error in loadSettings: " + e.message);

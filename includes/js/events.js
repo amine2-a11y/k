@@ -198,16 +198,6 @@ function exploitChain(value) {
     }
 }
 
-function updateBareboneJB() {
-    if (ui.bareboneJBInput) {
-        ui.bareboneJBInput.checked = user.bareboneJB;
-    }
-}
-
-function setBareboneJB(checked) {
-    storage.set('bareboneJB', checked);
-    user.bareboneJB = checked;
-}
 
 function clearStats() {
     if (!confirm(window.lang.clearStatsConfirm)) return;
