@@ -1,8 +1,0 @@
-
-html,body{background:radial-gradient(ellipse at 50% -20%,#1c3859,#0b1729 48%,#070d17)!important;color:#eff6ff!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
-.cache-screen{max-width:650px!important;margin:18vh auto 0!important;padding:44px 34px!important;background:linear-gradient(145deg,#14263e,#0d1a2d)!important;border:1px solid rgba(151,185,226,.16)!important;border-radius:22px!important;box-shadow:0 25px 80px #0005!important}
-.cache-title{font-size:30px!important;font-weight:800!important;letter-spacing:-.04em!important;color:#eff6ff!important}
-.cache-subtitle{color:#9db4d0!important;font-size:13px!important}
-.progress-bar-wrap{height:8px!important;background:#071321!important;border-radius:30px!important;overflow:hidden!important;margin:25px 0 16px!important}
-.progress-bar-fill{background:linear-gradient(90deg,#4e9fe9,#7bd8e7)!important;border-radius:30px!important}
-@media(max-width:650px){.cache-screen{margin:15vh 16px 0!important;padding:30px 22px!important}}
