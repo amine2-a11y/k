@@ -1,4 +1,4 @@
-﻿# Local HTTP host for PS4 9.00-14.02 (Wobkot chain).
+﻿﻿# Local HTTP host for PS4 9.00-14.02 (Wobkot chain).
 # Serves the host/ folder. On the console browser open the printed http:// URL.
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
